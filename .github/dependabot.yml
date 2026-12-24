@@ -1,0 +1,16 @@
+version: 2
+# One grouped pull request per week for the actions the workflows pin by
+# commit. Without this the pins never move, and the first sign of an action
+# that stopped working is the Excavator no longer committing new versions.
+#
+# Nothing merges itself here: this repository does not carry
+# dependabot-auto-merge.yml, so an update waits for a person.
+# The frame: https://github.com/sapn95/.github/blob/main/CI.md
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
