@@ -4,7 +4,9 @@ version: 2
 # that stopped working is the Excavator no longer committing new versions.
 #
 # Nothing merges itself here: this repository does not carry
-# dependabot-auto-merge.yml, so an update waits for a person.
+# dependabot-auto-merge.yml, so an update waits for a person. Its checks do
+# not run the Excavator, which is the one that writes to main: after an update
+# of ScoopInstaller/GithubActions, start it once by hand and see that it works.
 # The frame: https://github.com/sapn95/.github/blob/main/CI.md
 updates:
   - package-ecosystem: github-actions
