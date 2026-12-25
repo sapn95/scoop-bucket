@@ -13,7 +13,15 @@ permissions:
 jobs:
   pullRequestHandler:
     name: Pull Request Handler
-    if: github.event_name == 'pull_request' || (github.event.issue.pull_request && startsWith(github.event.comment.body, '/verify'))
+    # A comment starts this job in the context of this repository, with the
+    # write token above, whoever wrote it, and the handler then works on the
+    # manifests of the pull request the comment is on. So `/verify` counts only
+    # from the owner or a collaborator, who could have merged it anyway.
+    if: >-
+      github.event_name == 'pull_request' ||
+      (github.event.issue.pull_request &&
+      startsWith(github.event.comment.body, '/verify') &&
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association))
     runs-on: windows-latest
     steps:
       - name: Checkout
